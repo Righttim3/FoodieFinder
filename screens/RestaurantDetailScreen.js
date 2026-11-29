@@ -7,7 +7,7 @@ export default function RestaurantDetailScreen() {
 
 
     <View style={styles.container}>
-      <Text style={styles.title}>Pizza Palace 🍕</Text>
+      <Text style={styles.title}>Pizza Palace </Text>
 
       <View style={styles.row}>
         <Ionicons name="star" size={20} color="gold" />

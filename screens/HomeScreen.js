@@ -12,6 +12,10 @@
 
 import { View, Text, StyleSheet } from "react-native";
 
+import Header from "../components/Header";
+import SearchBar from "../components/SearchBar";
+
+
 export default function HomeScreen() {
   return (
     <View
@@ -21,7 +25,10 @@ export default function HomeScreen() {
         alignItems: "center",
       }}
     >
-      <Text>Welcome to FoodieFinder 🍽️</Text>
+      <Text>Welcome to FoodieFinder </Text>
+
+      <Header />
+      <SearchBar />
     </View>
   );
 }
