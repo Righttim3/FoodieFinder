@@ -4,23 +4,31 @@ import { Ionicons } from "@expo/vector-icons";
 export default function Header() {
   return (
     <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        padding: 15,
-      }}
-    >
-      <Ionicons name="restaurant" size={28} color="tomato" />
-
+      style={styles.container}>
+      <Ionicons
+        name="restaurant"
+        size={30}
+        color="tomato"
+      />
+    
       <Text
-        style={{
-          fontSize: 24,
-          fontWeight: "bold",
-          marginLeft: 10,
-        }}
-      >
+        style =
+          {styles.title}>
         FoodieFinder
       </Text>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 15,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginLeft: 10,
+  },
+});
