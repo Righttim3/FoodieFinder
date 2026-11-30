@@ -5,8 +5,6 @@ import HomeScreen from "../screens/HomeScreen";
 import RestaurantListScreen from "../screens/RestaurantListScreen";
 import RestaurantDetailScreen from "../screens/RestaurantDetailScreen";
 
-import { View, Text, StyleSheet } from "react-native";
-
 
 const Stack = createNativeStackNavigator();
 
