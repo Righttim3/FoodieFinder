@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-import { View, Text, StyleSheet } from "react-native";
 export default function useRestaurants() {
   const [restaurants, setRestaurants] = useState([]);
 
@@ -9,7 +8,7 @@ export default function useRestaurants() {
     const getRestaurants = async () => {
       try {
         const response = await axios.get(
-          "API_URL"
+          "  jWeHEMU0_SJC8PWwz5HWXmF3OA_jYktVJ5xurqqpwdRucEym81d8fRl5nGDi_NTEk_U8dCBNdi1wex2tE3L-ey4H2HBcTaWrxbDzeiX3j8bUa75nCUdJjAtR-DH7anYx "
         );
 
         setRestaurants(response.data.businesses);
