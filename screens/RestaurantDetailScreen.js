@@ -2,9 +2,9 @@ import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 
-export default function RestaurantDetailScreen() {
+export default function RestaurantDetailScreen( { route}) {
 
-  const { restaurant} = RotateInUpLeft.params;
+  const { restaurant} = route.params;
   return (
 
 
@@ -13,9 +13,9 @@ export default function RestaurantDetailScreen() {
 
       <View style={styles.row}>
         <Ionicons name="star" size={20} color="gold" />
-        <text>
+        <Text>
         { restaurant.rating}
-        </text>
+        </Text>
 
         {/* <Text style={styles.text}> 4.5 Rating</Text> */}
       </View>
@@ -23,19 +23,19 @@ export default function RestaurantDetailScreen() {
       <View style={styles.row}>
         <Ionicons name="location" size={20} color="red" />
 
-<text> 
+<Text> 
   { restaurant.location.address1}
-</text>
+</Text>
 </View>
 
-<View style = { style.row}>
+<View style = { styles.row}>
   <Ionicons name = "call"size = {20}
   color = "green"
   />
 
-  <text>
+  <Text>
     {restaurant.display_phone}
-  </text>
+  </Text>
   </View>
   </View>
   );
