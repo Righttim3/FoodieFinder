@@ -12,8 +12,8 @@ export default function useRestaurants() {
       const response = await yelp.get("/search", {
         params: { term: "restaurants", location: "Calgary", limit: 25 },
       });
-console.log ( "SUCCESS");
-console.log( response.data);
+// console.log ( "SUCCESS");
+// console.log( response.data);
 
 
       setRestaurants(response.data.businesses);

@@ -17,12 +17,22 @@ export default function SearchBar() {
   );
 }
 
-const styles = StyleSheet.create({ container: {
+const styles = StyleSheet.create({
+  container: {
     flexDirection: "row",
-    alignItems: "center", 
-    margin: 10,
-    padding: 10,
+    alignItems: "center",
+    height: 80,
     borderWidth: 1,
-    borderRadius: 10,},
+    borderColor: "#444",
+    backgroundColor: "#fff",
+    borderRadius: 5,
+    paddingHorizontal: 15,
+    marginVertical: 10,
+  },
 
-input: { marginLeft: 10, flex: 1, fontSize: 16, }, });
+  input: {
+    flex: 1,
+    fontSize: 18,
+    marginLeft: 10,
+  },
+});
