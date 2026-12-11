@@ -10,13 +10,13 @@
 
 
 
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, Button } from "react-native";
 
 import Header from "../components/Header";
 import SearchBar from "../components/SearchBar";
 
 
-export default function HomeScreen() {
+export default function HomeScreen( { navigation}) {
   return (
     <View
       style={{
@@ -29,6 +29,12 @@ export default function HomeScreen() {
 
       <Header />
       <SearchBar />
+
+<Button
+  title="View Restaurants"
+  onPress={() => navigation.navigate("RestaurantList")}
+/>
+
     </View>
   );
 }

@@ -12,8 +12,13 @@ export default function useRestaurants() {
       const response = await yelp.get("/search", {
         params: { term: "restaurants", location: "Calgary", limit: 25 },
       });
+console.log ( "SUCCESS");
+console.log( response.data);
+
+
       setRestaurants(response.data.businesses);
     } catch (error) {
+      console.log("YELP ERROR:");
       console.log(error);
     }
   };

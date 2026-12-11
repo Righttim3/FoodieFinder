@@ -3,33 +3,44 @@ import { Ionicons } from "@expo/vector-icons";
 
 
 export default function RestaurantDetailScreen() {
+
+  const { restaurant} = RotateInUpLeft.params;
   return (
 
 
     <View style={styles.container}>
-      <Text style={styles.title}>Pizza Palace </Text>
+      <Text style={styles.title}>{restaurant.name} </Text>
 
       <View style={styles.row}>
         <Ionicons name="star" size={20} color="gold" />
-        <Text style={styles.text}> 4.5 Rating</Text>
+        <text>
+        { restaurant.rating}
+        </text>
+
+        {/* <Text style={styles.text}> 4.5 Rating</Text> */}
       </View>
 
       <View style={styles.row}>
         <Ionicons name="location" size={20} color="red" />
-        <Text style={styles.text}>
-          123 Main Street, Calgary, AB
-        </Text>
-      </View>
 
-      <View style={styles.row}>
-        <Ionicons name="call" size={20} color="green" />
-        <Text style={styles.text}>
-          (403) 555-1234
-        </Text>
-      </View>
-    </View>
+<text> 
+  { restaurant.location.address1}
+</text>
+</View>
+
+<View style = { style.row}>
+  <Ionicons name = "call"size = {20}
+  color = "green"
+  />
+
+  <text>
+    {restaurant.display_phone}
+  </text>
+  </View>
+  </View>
   );
-}
+    }
+  
 
 const styles = StyleSheet.create({
   container: {
