@@ -19,7 +19,7 @@ export default function RestaurantListScreen( { navigation}) {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <TouchableOpacity onPress ={() => 
-            navigation.navigate( "RestauarantDetail",{
+            navigation.navigate( "RestaurantDetail",{
               restaurant:item,
             })
           }

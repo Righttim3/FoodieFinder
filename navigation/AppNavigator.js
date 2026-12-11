@@ -19,10 +19,12 @@ export default function AppNavigator() {
         <Stack.Screen
           name="RestaurantList"
           component={RestaurantListScreen}
+          
         />
         <Stack.Screen
           name="RestaurantDetail"
           component={RestaurantDetailScreen}
+          options ={{ title: "Restaurant Details"}}
         />
       </Stack.Navigator>
     </NavigationContainer>

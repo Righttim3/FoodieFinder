@@ -1,5 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { Image } from "react-native";
+
 
 
 export default function RestaurantDetailScreen( { route}) {
@@ -11,19 +13,52 @@ export default function RestaurantDetailScreen( { route}) {
     <View style={styles.container}>
       <Text style={styles.title}>{restaurant.name} </Text>
 
+      <Image
+  source={{ uri: restaurant.image_url }}
+  style={{
+    width: "100%",
+    height: 200,
+    borderRadius: 10,
+    marginBottom: 20,
+  }}
+/>
+<View style={styles.row}>
+  <Text style={styles.text}>
+    Price: {restaurant.price || "Not Available"}
+  </Text>
+</View>
+
       <View style={styles.row}>
         <Ionicons name="star" size={20} color="gold" />
         <Text>
         { restaurant.rating}
         </Text>
-
-        {/* <Text style={styles.text}> 4.5 Rating</Text> */}
       </View>
+
+<View style = { styles.row}> <Ionicons name = "chatbubble" 
+size = {20} color = "blue"/>
+
+<Text style = {styles.text}>
+  {restaurant.review_count}
+  Reviews
+  </Text>
+  </View>
+
+  <View style = {
+    styles.row
+  }> <Ionicons name = "restaurant" size = {20} color = "tomato"/>
+
+<Text style = { styles.text} > { restaurant.categories ?.map (( item) =>
+ item.title) .join( ",")
+}
+</Text>
+
+  </View>
 
       <View style={styles.row}>
         <Ionicons name="location" size={20} color="red" />
 
-<Text> 
+<Text style  = { styles.text}> 
   { restaurant.location.address1}
 </Text>
 </View>
@@ -33,7 +68,7 @@ export default function RestaurantDetailScreen( { route}) {
   color = "green"
   />
 
-  <Text>
+  <Text  style = {styles.text}>
     {restaurant.display_phone}
   </Text>
   </View>
