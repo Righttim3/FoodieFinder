@@ -1,18 +1,31 @@
 
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import Header from "../components/Header";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from "react-native";
 import SearchBar from "../components/SearchBar";
 
 export default function HomeScreen({ navigation }) {
+
+const [searchTerm, setSearchTerm] = useState("");
+
   return (
     <View style={styles.container}>
-      <Header />
+      <Text style={styles.title}>FoodieFinder</Text>
 
       <Text style={styles.label}>Search Restaurants</Text>
 
-      <SearchBar />
+      <SearchBar value={searchTerm}
+  onChangeText={setSearchTerm}
+/>  
 
-      <TouchableOpacity style={styles.searchButton}>
+      <TouchableOpacity style={styles.searchButton} onPress = {() =>
+       navigation.navigate ( "RestaurantList",{ searchTerm,})
+      }>
+
         <Text style={styles.buttonText}>Search</Text>
       </TouchableOpacity>
 
@@ -22,7 +35,7 @@ export default function HomeScreen({ navigation }) {
         style={styles.categoryCard}
         onPress={() =>
           navigation.navigate("RestaurantList", {
-            category: "pizza",
+            searchTerm,
           })
         }
       >
@@ -64,7 +77,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#ff8f5",
   },
 
   label: {
@@ -74,43 +87,64 @@ const styles = StyleSheet.create({
   },
 
   searchButton: {
-    height: 60,
-    borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#fff",
-    marginBottom: 30,
-  },
+  backgroundColor: "#FF6B35",
+  height: 55,
+  borderRadius: 15,
+  justifyContent: "center",
+  alignItems: "center",
+  marginBottom: 30,
+  elevation: 4,
+},
 
   buttonText: {
-    fontSize: 20,
-  },
+  color: "#fff",
+  fontSize: 18,
+  fontWeight: "bold",
+},
 
   categoryTitle: {
-    fontSize: 22,
-    marginBottom: 15,
-  },
-
+  fontSize: 24,
+  fontWeight: "bold",
+  color: "#333",
+  marginBottom: 15,
+},
   categoryCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#fff",
-    borderWidth: 1,
-    height: 90,
-    paddingHorizontal: 15,
-  },
+  flexDirection: "row",
+  alignItems: "center",
+  backgroundColor: "#FFFFFF",
+  borderRadius: 18,
+  padding: 18,
+  marginBottom: 15,
+  elevation: 3,
+  shadowColor: "#000",
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.1,
+  shadowRadius: 3,
+},
 
   icon: {
-    fontSize: 32,
+    fontSize: 40,
     marginRight: 20,
   },
 
   categoryText: {
-    flex: 1,
-    fontSize: 20,
-  },
-
+  flex: 1,
+  fontSize: 18,
+  fontWeight: "600",
+  color: "#333",
+},
   arrow: {
     fontSize: 24,
   },
+
+
+  title: {
+  fontSize: 32,
+  fontWeight: 'bold',
+  textAlign: 'center',
+  color:"ff6B35",
+  marginTop: 20,
+  marginBottom: 5,
+
+},
 });

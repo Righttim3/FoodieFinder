@@ -1,21 +1,32 @@
+
+import React from "react";
 import { View, view, TextInput, StyleSheet } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 
 
 
-export default function SearchBar() {
+export default function SearchBar( { value, onChangeText, }) {
   return (
-    <View
-      style={styles.container}>
-      <Ionicons name="search" size={24} color="gray" />
+
+
+    <View style={styles.container}>
+      <Ionicons
+        name="search"
+        size={24}
+        color="gray"
+      />
 
       <TextInput
         placeholder="Search restaurants..."
-        style={styles.input} 
+        style={styles.input}
+        value={value}
+        onChangeText={onChangeText}
       />
     </View>
   );
 }
+    
 
 const styles = StyleSheet.create({
   container: {
